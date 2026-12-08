@@ -1,0 +1,17 @@
+[project]
+name = "rag-fiable"
+version = "0.1.0"
+description = "RAG fiable : mesurer, classer les erreurs, corriger, puis remplacer le juge LLM par un SLM LoRA"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "qdrant-client>=1.12",
+    "sentence-transformers>=3.0",
+    "torch",
+    "transformers",
+    "python-dotenv",
+    "tqdm",
+    "requests",
+]
+
+[tool.uv]
+package = false
