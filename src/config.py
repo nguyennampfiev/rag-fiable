@@ -28,3 +28,11 @@ CHUNK_TOKENS = 500
 CHUNK_OVERLAP = 50
 
 COLLECTION_V0 = "livres_v0_dense"
+
+# LLM via l'API Mistral (clé MISTRAL_API_KEY dans .env).
+# Versions ÉPINGLÉES, jamais "-latest" : l'alias change de modèle sans prévenir
+# (constaté le 8/12 : mistral-large-latest est devenu un modèle à raisonnement),
+# ce qui casserait la comparabilité des ablations.
+GEN_MODEL = "mistral-small-2603"     # génération : rapide (~0,9 s), bon marché
+JUDGE_MODEL = "mistral-large-2512"   # juge : plus fort, et différent du générateur (biais d'auto-préférence)
+CHEAP_MODEL = "mistral-small-2603"   # router / grader / verifier LangGraph (étape 5)

@@ -151,3 +151,17 @@ Ba câu thử với `src/search.py` (dense v0, top-5):
 | « Quel est le salaire de Passepartout ? » (không có trong sách, đã kiểm tra bằng grep) | 5 chunk Verne, score **0,81–0,82** | ⚠️ Điểm gần **bằng** câu có đáp án (0,855) → **không thể** dùng ngưỡng score để từ chối. Bẫy: ch. XIV có « Mr. Fogg lui régla **son salaire** » (lương của **người dẫn đường Parsi**, không phải Passepartout) → LLM có thể bịa. Đây chính là loại câu cho tập eval ngày mai. |
 
 **Bài học của ngày 1:** dense retrieval giỏi về *ý nghĩa* ("domestique" ≈ "serviteur"), nhưng mù với *cấu trúc* (số chương, tên sách) và không có khái niệm "không có đáp án". Hai điểm yếu này xuất hiện ngay từ ngày đầu, *trước khi* có tập eval. Ngày mai ta sẽ **đếm** chúng thay vì chỉ kể chuyện.
+
+---
+
+## 7. Bonus (tối 8/12): test Mistral, 2 bài học quan trọng
+
+**a) Không bao giờ dùng `-latest`.** `mistral-large-latest` hôm nay trỏ tới `mistral-large-4`, một model *suy luận*: nó trả về khối `thinking` và tiêu hết `max_tokens=60` để "nghĩ", không còn chỗ trả lời. Nếu alias đổi giữa v0 và v3, ta sẽ so sánh **2 model khác nhau** mà không biết → ablation vô giá trị. → `config.py` ghim `mistral-small-2603` (generate) và `mistral-large-2512` (giám khảo).
+
+**b) Model đã "đọc" sách rồi!** Không có RAG, không có đoạn văn nào, `mistral-small` vẫn trả lời đúng « Passepartout est le valet français de Phileas Fogg ». Sách nổi tiếng thuộc phạm vi công cộng nằm sẵn trong dữ liệu huấn luyện. Hệ quả cho việc đánh giá:
+- Câu trả lời **đúng** ≠ câu trả lời **dựa trên tài liệu**. Model có thể đúng nhờ trí nhớ, kể cả khi retrieval sai.
+- → Vì vậy ta đo **riêng** "đúng" và "có căn cứ" (grounded = mọi khẳng định nằm trong các chunk được trích).
+- → Ở Hachette, với tài liệu nội bộ (model chưa từng thấy), trí nhớ không cứu được: chỉ có retrieval. Corpus văn học nổi tiếng **dễ hơn** thực tế. Đây là một hạn chế cần nói thật.
+> 🇫🇷 *« Sur des classiques, le modèle connaît souvent la réponse sans le contexte. C'est pour ça que je mesure séparément l'exactitude et l'ancrage dans les sources : sur des documents internes, la mémoire du modèle ne sauve rien. »*
+
+**Câu hỏi 9:** Vì sao giám khảo (`mistral-large-2512`) nên **khác** model sinh câu trả lời (`mistral-small-2603`)?
