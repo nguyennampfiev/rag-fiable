@@ -11,9 +11,6 @@ dependencies = [
     "python-dotenv",
     "tqdm",
     "requests",
-    "langgraph>=1.3.0",
-    "langchain-core>=1.9.2",
-    "langchain-mistralai>=1.2.0",
 ]
 
 [tool.uv]
