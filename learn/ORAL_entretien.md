@@ -56,6 +56,11 @@
 
 *Mes erreurs à éviter :* ce n'est **pas** une question de filtre · « si on **n'**utilise pas » · « par **hasard** ».
 
+### A5. « Pourquoi Qdrant et pas FAISS ? »
+**Mots-clés :** bibliothèque vs base de données · payload · filtres pendant la recherche · sparse/hybride BM25 · open source auto-hébergeable = données chez vous · honnêteté : FAISS suffirait en vitesse · pgvector si PostgreSQL existe
+
+> « FAISS est une **bibliothèque** : très rapide, mais seulement des vecteurs. Qdrant est une **base de données** : payload, **filtres pendant la recherche**, vecteurs sparse pour l'**hybride BM25**, API, snapshots. Dans mon projet, j'ai eu besoin des trois : filtre par chapitre, hybride pour les noms propres, et le texte dans le payload pour les citations. Et il est **open source et auto-hébergeable** : pour des documents internes, les données restent chez vous. Honnêtement, à 2 400 vecteurs, FAISS suffirait en vitesse ; je choisis Qdrant pour les **fonctionnalités**. Et si Hachette a déjà PostgreSQL, **pgvector** serait une option sérieuse. »
+
 ---
 
 ## B. Anecdotes du projet (montrent la démarche : observer → mesurer → décider)
