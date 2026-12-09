@@ -25,6 +25,10 @@ PRICES_USD_PER_M = {
     "mistral-large-4-0": (0.70, 2.10),    # Mistral Large 4 (raisonnement, tokens de réflexion facturés en sortie)
 }
 
+# Garde-fou budgétaire : on refuse tout nouvel appel au-delà de ce total (USD, tous appels loggés).
+# Sous le plafond de 10 €/mois de la clé Mistral, avec une marge.
+BUDGET_USD = float(os.getenv("LLM_BUDGET_USD", "8"))
+
 CACHE = ROOT / "data" / "llm_cache.jsonl"
 LOG = ROOT / "logs" / "llm_calls.jsonl"
 _cache: dict | None = None
@@ -39,6 +43,12 @@ def _load_cache() -> dict:
                 r = json.loads(line)
                 _cache[r["key"]] = r["resp"]
     return _cache
+
+
+def total_spent_usd() -> float:
+    if not LOG.exists():
+        return 0.0
+    return sum(json.loads(l)["cost_usd"] for l in open(LOG, encoding="utf-8"))
 
 
 def cost_usd(model: str, tokens_in: int, tokens_out: int) -> float:
@@ -61,6 +71,10 @@ def chat(messages: list[dict], model: str, *, temperature: float = 0.0, max_toke
     cache = _load_cache()
     if use_cache and key in cache:
         return {**cache[key], "cached": True}
+
+    spent = total_spent_usd()
+    if spent >= BUDGET_USD:
+        raise RuntimeError(f"Budget LLM atteint : {spent:.2f} $ >= {BUDGET_USD} $ (LLM_BUDGET_USD)")
 
     headers = {"Authorization": f"Bearer {os.environ['MISTRAL_API_KEY']}"}
     for attempt in range(6):

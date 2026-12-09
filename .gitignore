@@ -9,3 +9,4 @@ qdrant/snapshots/
 logs/
 models/
 *.pyc
+eval/results/smoke_*
