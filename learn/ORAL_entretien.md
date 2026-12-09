@@ -21,6 +21,13 @@
 
 *Mes erreurs à éviter :* « des chunks **de mille tokens** » · « **donc** la recherche est **moins précise** ».
 
+### A2b. « Pourquoi 500 et pas 400 ? »
+**Mots-clés :** baseline = maximum e5 · ça dépend DE QUOI (modèle, type de question, coût) · mesurer sur **dev** · test une seule fois · fuite
+
+> « 500, c'est la baseline : le maximum que permet e5. La bonne taille **dépend** des questions : les faits précis préfèrent des petits chunks, les résumés des gros. Elle dépend aussi du **coût**, puisqu'on envoie cinq chunks au LLM. Donc je ne la choisis pas a priori : je **mesure** plusieurs tailles sur le jeu **dev**, et je ne rapporte le résultat sur **test** qu'une seule fois, pour éviter toute fuite. »
+
+*Mes erreurs à éviter :* « ça dépend » **tout seul** est faible → dire de quoi · « **répondre** » · « **valider** » · « **et** » (pas « and »).
+
 ### A3. « Pourquoi la recherche dense échoue sur « que se passe-t-il au chapitre 12 ? » »
 **Mots-clés :** métadonnées ≠ texte encodé · question sans contenu sémantique · v2 contexte dans le texte · filtre Qdrant · structuré → filtre
 
