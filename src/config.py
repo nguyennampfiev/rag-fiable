@@ -33,6 +33,9 @@ COLLECTION_V0 = "livres_v0_dense"
 # Versions ÉPINGLÉES, jamais "-latest" : l'alias change de modèle sans prévenir
 # (constaté le 8/12 : mistral-large-latest est devenu un modèle à raisonnement),
 # ce qui casserait la comparabilité des ablations.
-GEN_MODEL = "mistral-small-2603"     # génération : rapide (~0,9 s), bon marché
-JUDGE_MODEL = "mistral-large-2512"   # juge : plus fort, et différent du générateur (biais d'auto-préférence)
+# 9/12 : mistral-large-2512 (Large 3) et medium-3-5 sont DÉPRÉCIÉS depuis le 31/10/2026, sans prix publié
+# -> juge = Large 4 (toujours en mode raisonnement ; reasoning_effort="none" refusé, "low" accepté).
+GEN_MODEL = "mistral-small-2603"     # Small 4 : génération, ~0,9 s, 0,15 $/0,60 $ par M tokens
+JUDGE_MODEL = "mistral-large-4-0"    # Large 4 : juge, plus fort et différent du générateur (biais d'auto-préférence)
+JUDGE_REASONING = "low"
 CHEAP_MODEL = "mistral-small-2603"   # router / grader / verifier LangGraph (étape 5)
