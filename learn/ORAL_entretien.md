@@ -35,6 +35,13 @@
 
 *(Script : `eval/experiments/prefix_e5.py`.)*
 
+### A4. « Un score de 0,82 prouve-t-il que la réponse est dans le corpus ? »
+**Mots-clés :** relatif, pas une probabilité · e5 : 0,75–0,90 pour tout · hors corpus 0,82 vs 0,855 · aucun seuil · lire le contenu · nœud verify · refus correct
+
+> « Non. Le score cosinus est **relatif**, pas une probabilité : il dit qu'un passage est plus proche qu'un autre, pas qu'il **contient** la réponse. Avec e5, presque tout tombe entre 0,75 et 0,90. Dans mes tests, une question **sans** réponse dans le corpus obtient 0,82, presque autant qu'une question avec réponse, 0,855. Donc **aucun seuil** ne permet de décider de s'abstenir : il faut **lire le contenu**. C'est le rôle du nœud de vérification, et je mesure le taux de refus correct sur les questions hors corpus. »
+
+*Mes erreurs à éviter :* ce n'est **pas** une question de filtre · « si on **n'**utilise pas » · « par **hasard** ».
+
 ---
 
 ## B. Anecdotes du projet (montrent la démarche : observer → mesurer → décider)
@@ -75,4 +82,4 @@
 
 ---
 
-*(À compléter au fil des quiz : A3 « chapitre 12 », A4 « score 0,82 », etc.)*
+*(À compléter au fil des quiz.)*
