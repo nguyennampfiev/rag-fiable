@@ -98,6 +98,9 @@ def chat(messages: list[dict], model: str, *, temperature: float = 0.0, max_toke
 def chat_json(messages, model, **kw) -> tuple[dict, dict]:
     """Comme chat() mais parse la sortie JSON. Renvoie (objet, méta)."""
     resp = chat(messages, model, json_mode=True, **kw)
+    if resp["finish_reason"] == "length":
+        # Piège des modèles à raisonnement : tout le budget passe en « réflexion », texte vide.
+        raise RuntimeError(f"{model} : max_tokens atteint avant la réponse ({resp['tokens_out']} tokens) — augmenter max_tokens")
     txt = resp["text"]
     if txt.startswith("```"):
         txt = txt.strip("`").removeprefix("json").strip()
