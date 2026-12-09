@@ -28,6 +28,13 @@
 
 *Mes erreurs à éviter :* « ça dépend » **tout seul** est faible → dire de quoi · « **répondre** » · « **valider** » · « **et** » (pas « and »).
 
+### A2c. « Pourquoi ne pas réduire le coût avec un top-3 ? » / « Pourquoi un reranker ? »
+**Mots-clés :** top-3 perd du recall (0,32 → 0,25) · coût négligeable ici (0,0004 $) · vrai problème = recall · recall@20 = 0,55 · trouvés mais mal classés · chercher 20, reclasser, garder 5
+
+> « On peut réduire le coût avec un top-3, mais on perd du recall : chez moi, de 0,32 à 0,25. Pour ce projet le coût est négligeable, 0,0004 $ par question ; le vrai problème, c'est le recall. Et j'ai vu que le recall@20 monte à 0,55 : les bons passages sont trouvés mais **mal classés**. D'où le **reranking** : chercher 20, reclasser, en garder 5. »
+
+*Mes erreurs à éviter :* « **le** coût » (masculin) · « pas vraiment **un** problème ». *(Script : `eval/experiments/recall_at_k.py`, brouillons n=60.)*
+
 ### A3. « Pourquoi la recherche dense échoue sur « que se passe-t-il au chapitre 12 ? » »
 **Mots-clés :** métadonnées ≠ texte encodé · question sans contenu sémantique · v2 contexte dans le texte · filtre Qdrant · structuré → filtre
 
