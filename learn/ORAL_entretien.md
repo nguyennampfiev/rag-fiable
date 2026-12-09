@@ -28,6 +28,13 @@
 
 *Mes erreurs à éviter :* « **à partir de** la question » · « **malheureusement** » · « **donc** » (pas « done ») · « **corriger** » (pas « fixer », anglicisme) · « **la façon dont** on encode ».
 
+### A3b. « Pourquoi les préfixes « query: » / « passage: » ? »
+**Mots-clés :** entraînement asymétrique · rôle du texte · silencieusement · mesuré 0,38 / 0,30 / 0,20 · petit échantillon
+
+> « e5 est entraîné de façon **asymétrique** : des questions courtes préfixées « query: » et des passages préfixés « passage: ». Le préfixe indique le **rôle** du texte. Sans lui, rien ne plante, mais la qualité baisse **silencieusement**. Je l'ai vérifié : sur 40 questions, recall@5 passe de 0,38 avec le bon préfixe à 0,30 sans, et 0,20 avec le mauvais. C'est un petit échantillon, mais la direction est celle annoncée par la documentation. »
+
+*(Script : `eval/experiments/prefix_e5.py`.)*
+
 ---
 
 ## B. Anecdotes du projet (montrent la démarche : observer → mesurer → décider)
