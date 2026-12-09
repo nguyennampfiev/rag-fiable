@@ -67,6 +67,12 @@
 ### B7. Secrets
 > « GitHub push protection a bloqué un commit contenant une clé ; j'ai ajouté un **hook pre-commit** pour l'empêcher en amont. »
 
+### B8. Le contexte dans les chunks : un compromis, et une hypothèse fausse
+> « La version contextuelle a triplé le recall sur les questions par chapitre, 0,20 → 0,60, mais l'a **dégradé** sur les questions factuelles, 0,38 → 0,28. Ma première hypothèse, la troncature, était **fausse** : j'ai vérifié, les preuves perdues étaient en début de chunk. L'hypothèse restante : le titre dans chaque chunk **domine la similarité**. Conclusion : pas de solution unique, d'où un **routage** selon le type de question. »
+
+### B9. Pourquoi 512 tokens ?
+> « 512 est une limite **architecturale** du modèle : la table des positions n'a que 514 entrées. Avec bge-m3, ce serait 8192. Mais une limite plus haute ne veut pas dire des chunks plus longs : on perd en précision. »
+
 ---
 
 ## C. Questions de Vincent (cf. PROJET_RAG_fiable.md §4)
