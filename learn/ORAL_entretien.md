@@ -1,0 +1,64 @@
+# Préparation orale — entretien Hachette (lun. 14/12, 15h, Vanves)
+
+> Comment l'utiliser : lire chaque réponse **à voix haute**, 2–3 fois, puis la redire **sans regarder** en gardant seulement les **mots-clés**. Viser 30 secondes par réponse.
+> Les chiffres cités viennent des scripts du repo (jamais inventés).
+
+---
+
+## A. Questions de fond (quiz J1)
+
+### A1. « Expliquez-moi l'architecture d'un RAG. »
+**Mots-clés :** hors ligne / en ligne · chunks · embeddings · Qdrant · recherche · génération · citations · maillon critique = recherche
+
+> « Un RAG a deux parties. **Hors ligne**, on prépare les données : on nettoie, on découpe en chunks, on calcule les embeddings et on les indexe dans Qdrant. **En ligne**, pour chaque question, on **recherche** les chunks les plus proches, puis un **LLM génère** la réponse à partir de ces chunks, avec des citations. Le maillon critique, c'est la **recherche** : si le bon passage n'est pas dans le top-5, même le meilleur LLM ne peut que refuser… ou inventer. »
+
+*Mes erreurs à éviter :* « **la** première partie » (féminin) · « l'étape la plus importante, c'est… » · ne pas oublier la **génération** (le G de RAG).
+
+### A2. « Pourquoi des chunks de 500 tokens ? »
+**Mots-clés :** e5 tronque à 512 · silencieusement · jamais encodée · introuvable · vecteurs dilués · coût
+
+> « 500 tokens, ce n'est pas arbitraire : le modèle d'embedding e5 **tronque à 512 tokens**. Avec des chunks de 1000, la deuxième moitié ne serait **jamais encodée**, sans aucune erreur, mais elle serait quand même envoyée au LLM. Une réponse dans cette moitié deviendrait **introuvable**. Et des chunks plus gros donnent aussi des vecteurs plus « dilués » et un coût plus élevé. »
+
+*Mes erreurs à éviter :* « des chunks **de mille tokens** » · « **donc** la recherche est **moins précise** ».
+
+---
+
+## B. Anecdotes du projet (montrent la démarche : observer → mesurer → décider)
+
+### B1. Droit d'auteur
+> « J'ai choisi uniquement des œuvres du **domaine public** : pour un éditeur, le respect du droit d'auteur n'est pas un détail technique. »
+
+### B2. Chunks coupés au milieu d'un mot
+> « J'ai remarqué que **21 %** des chunks se terminaient au milieu d'un mot, parce que le découpage suit les sous-tokens du modèle. J'ai mesuré l'impact : faible, grâce au chevauchement de 50 tokens. Et j'ai choisi de ne pas modifier les frontières, pour garder la **vérité terrain de l'évaluation stable** entre les versions. »
+
+### B3. Le modèle connaît déjà les classiques
+> « Sur des classiques, le modèle connaît souvent la réponse **sans** le contexte. C'est pour ça que je mesure **séparément** l'exactitude et l'ancrage dans les sources : sur des documents internes, la mémoire du modèle ne sauve rien. »
+
+### B4. Ne jamais utiliser « -latest »
+> « L'alias `mistral-large-latest` a changé de modèle — il est devenu un modèle à raisonnement. Si ça arrive entre deux versions de l'ablation, on compare deux modèles différents sans le savoir. Donc j'**épingle les versions**. »
+
+### B5. Le juge plus cher que le générateur
+> « Le juge, Mistral Large 4, coûte environ **7 fois** plus par question que la génération, parce qu'il « réfléchit » environ 1000 tokens, facturés. C'est exactement ce qui motive l'étape 6 : remplacer ce juge par un **petit modèle fine-tuné**. »
+
+### B6. Contrôle des coûts
+> « Chaque clé a un **plafond de dépense** et une date d'expiration, chaque requête enregistre son **coût réel**, il y a un **cache** pour ne jamais repayer une expérience, et un **garde-fou** dans le code qui coupe au-delà d'un budget. »
+
+### B7. Secrets
+> « GitHub push protection a bloqué un commit contenant une clé ; j'ai ajouté un **hook pre-commit** pour l'empêcher en amont. »
+
+---
+
+## C. Questions de Vincent (cf. PROJET_RAG_fiable.md §4)
+
+### C1. « Pourquoi ces choix ? »
+> « Chaque changement part d'un **type d'erreur que j'ai compté**, pas d'une mode. »
+
+### C2. Application chez Hachette
+> « Le même protocole s'applique à des documents internes, par exemple SharePoint via Microsoft Graph : on construit d'abord un petit jeu d'évaluation **avec les métiers**, puis on itère. »
+
+### C3. HAMI
+> « Le problème que vous décrivez, vérifier la qualité de ce qui est généré, c'est exactement ce que mesure le **nœud de vérification**, et le juge SLM rend cette vérification assez bon marché pour être **systématique**. »
+
+---
+
+*(À compléter au fil des quiz : A3 « chapitre 12 », A4 « score 0,82 », etc.)*
