@@ -21,6 +21,13 @@
 
 *Mes erreurs à éviter :* « des chunks **de mille tokens** » · « **donc** la recherche est **moins précise** ».
 
+### A3. « Pourquoi la recherche dense échoue sur « que se passe-t-il au chapitre 12 ? » »
+**Mots-clés :** métadonnées ≠ texte encodé · question sans contenu sémantique · v2 contexte dans le texte · filtre Qdrant · structuré → filtre
+
+> « Le numéro de chapitre est dans les **métadonnées** du chunk, pas dans le **texte encodé** : le vecteur ne sait pas qu'il appartient au chapitre 12. Et la question n'a presque aucun contenu sémantique, donc elle ressemble à n'importe quel passage. Deux corrections : ajouter « titre / chapitre » **dans le texte avant l'embedding** (c'est ma v2), et surtout, dans LangGraph, **extraire** le chapitre de la question pour en faire un **filtre Qdrant**. Une information structurée se traite avec un filtre, pas avec de la similarité. »
+
+*Mes erreurs à éviter :* « **à partir de** la question » · « **malheureusement** » · « **donc** » (pas « done ») · « **corriger** » (pas « fixer », anglicisme) · « **la façon dont** on encode ».
+
 ---
 
 ## B. Anecdotes du projet (montrent la démarche : observer → mesurer → décider)
